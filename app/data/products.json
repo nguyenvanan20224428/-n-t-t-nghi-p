@@ -1,0 +1,10 @@
+[
+  {"id":"n14","name":"Laptop N14 Air","category":"Laptop","spec":"14 inch · RAM 16 GB · SSD 512 GB","price":14990000,"sale_price":13990000},
+  {"id":"n16","name":"Laptop N16 Studio","category":"Laptop","spec":"16 inch · RAM 32 GB · SSD 1 TB","price":23490000,"sale_price":null},
+  {"id":"c6","name":"Điện thoại C6","category":"Điện thoại","spec":"OLED 6,1 inch · 128 GB · Hai SIM","price":7490000,"sale_price":6690000},
+  {"id":"c8","name":"Điện thoại C8 Plus","category":"Điện thoại","spec":"OLED 6,7 inch · 256 GB · Hai SIM","price":10490000,"sale_price":null},
+  {"id":"m27","name":"Màn hình M27","category":"Màn hình","spec":"27 inch · QHD · 100 Hz","price":4590000,"sale_price":4190000},
+  {"id":"m24","name":"Màn hình M24","category":"Màn hình","spec":"24 inch · Full HD · 75 Hz","price":2790000,"sale_price":null},
+  {"id":"s2","name":"Tai nghe S2","category":"Âm thanh","spec":"Bluetooth · Chống ồn chủ động · USB-C","price":1490000,"sale_price":1190000},
+  {"id":"k75","name":"Bàn phím K75","category":"Phụ kiện","spec":"Bố cục 75% · Phím cơ · Có dây","price":1290000,"sale_price":null}
+]

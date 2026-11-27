@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: flashscale-web
+  namespace: monitoring
+  labels:
+    release: flashmon
+spec:
+  namespaceSelector:
+    matchNames: [flashscale]
+  selector:
+    matchLabels:
+      app: flashscale
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

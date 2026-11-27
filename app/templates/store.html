@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · FlashScale</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='store.css') }}">
+  <script src="{{ url_for('static', filename='cart.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">FlashScale</a>
+    <nav aria-label="Điều hướng chính"><a href="/">Danh mục</a><a href="/flash-sale">Flash Sale</a><a href="#cart">Giỏ hàng (<span id="units">0</span>)</a></nav>
+  </header>
+  <main>
+    <section>
+      <h1>{{ title }}</h1>
+      {% if query is defined %}
+      <form action="/" method="get" class="search">
+        <label for="q">Tìm sản phẩm</label>
+        <div><input class="form-control" type="search" id="q" name="q" value="{{ query }}" placeholder="Tên, loại hoặc thông số"><button>Tìm</button></div>
+      </form>
+      {% endif %}
+      <ul class="products">
+        {% for p in items %}
+        <li>
+          <div><small>{{ p.category }}</small><h2><a href="{{ url_for('detail', code=p.id) }}">{{ p.name }}</a></h2><p>{{ p.spec }}</p></div>
+          <div class="buy">
+            {% if p.sale_price is not none %}<del>{{ p.price|vnd }}</del>{% endif %}
+            <strong>{{ (p.sale_price if p.sale_price is not none else p.price)|vnd }}</strong>
+            <button type="button" data-add="{{ p.id }}" aria-label="Thêm {{ p.name }} vào giỏ">Thêm vào giỏ</button>
+          </div>
+        </li>
+        {% else %}<li>Chưa có sản phẩm phù hợp.</li>{% endfor %}
+      </ul>
+    </section>
+    <aside id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Giỏ hàng</h2>
+      <ul id="cart-lines"></ul>
+      <button type="button" id="checkout" disabled>Đặt hàng mô phỏng</button>
+      <p id="receipt" role="status"></p>
+    </aside>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# Bật các nguồn dữ liệu cần cho sáu biểu đồ của bài thực nghiệm.
+fullnameOverride: flashmon
+alertmanager:
+  enabled: false
+defaultRules:
+  create: false
+nodeExporter:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeApiServer:
+  enabled: false
+coreDns:
+  enabled: false
+kubelet:
+  enabled: true
+kubeStateMetrics:
+  enabled: true
+grafana:
+  enabled: true
+  defaultDashboardsEnabled: false
+  sidecar:
+    dashboards:
+      enabled: false
+    datasources:
+      alertmanager:
+        enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    scrapeInterval: 15s
+    evaluationInterval: 30s
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
